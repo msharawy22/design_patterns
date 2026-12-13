@@ -1,0 +1,20 @@
+digraph G {
+  graph [rankdir=BT, fontname="Helvetica", fontsize=12, nodesep=0.35, ranksep=0.55, splines=true, bgcolor="white", pad=0.3, label=<<B>Prototype</B> (Creational pattern) - concrete participants in ParcelHub>, labelloc=t];
+  node [shape=plain, fontname="Helvetica", fontsize=10];
+  edge [fontname="Helvetica"];
+  "Prototype" [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4"><TR><TD BGCOLOR="#FEF3C7"><FONT POINT-SIZE="9">&laquo;interface&raquo;</FONT><BR/><I><B>Prototype</B></I></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT"> </TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">+copy() : T</TD></TR></TABLE>>];
+  "Shipment" [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4"><TR><TD BGCOLOR="#FFFFFF"><B>Shipment</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">-state : ShipmentState<BR/>-contents : ShipmentItem<BR/>-quote : Quote<BR/>-observers : List&lt;ShipmentObserver&gt;<BR/>-events : List&lt;TrackingEvent&gt;</TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">~Shipment(ShipmentBuilder, ShipmentItem)<BR/>+copy() : Shipment<BR/>+copyAsReturn() : Shipment<BR/>+generateLabel()<BR/>+schedulePickup(id)<BR/>+applyTrackingEvent(e)<BR/>+transitionTo(state, reason, e)<BR/>+attach(ShipmentObserver)</TD></TR></TABLE>>];
+  "ShipmentItem" [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4"><TR><TD BGCOLOR="#FEF3C7"><FONT POINT-SIZE="9">&laquo;interface&raquo;</FONT><BR/><I><B>ShipmentItem</B></I></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT"> </TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">+getWeightKg() : double<BR/>+getVolumeCm3() : double<BR/>+getDeclaredValue() : double<BR/>+countParcels() : int<BR/>+getChildren() : List<BR/>+copy() : ShipmentItem</TD></TR></TABLE>>];
+  "Parcel" [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4"><TR><TD BGCOLOR="#FFFFFF"><B>Parcel</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">-contents, category, L, W, H, weightKg, declaredValue</TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">+copy()</TD></TR></TABLE>>];
+  "ParcelBundle" [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4"><TR><TD BGCOLOR="#FFFFFF"><B>ParcelBundle</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">-children : List&lt;ShipmentItem&gt;</TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">+add(ShipmentItem)<BR/>+remove(ShipmentItem)<BR/>+copy()  // deep</TD></TR></TABLE>>];
+  "ShipmentTemplateRegistry" [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4"><TR><TD BGCOLOR="#FFFFFF"><B>ShipmentTemplateRegistry</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">-prototypes : Map&lt;String, Shipment&gt;</TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">+save(owner, name, Shipment)<BR/>+create(owner, name) : Shipment</TD></TR></TABLE>>];
+  "ReturnService" [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4"><TR><TD BGCOLOR="#FFFFFF"><B>ReturnService</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT"> </TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">+start(shipment, reason, condition, ...) : ReturnRequest</TD></TR></TABLE>>];
+  "ShipmentItem" -> "Prototype" [arrowhead=empty, style=solid];
+  "Shipment" -> "Prototype" [arrowhead=empty, style=dashed];
+  "Parcel" -> "ShipmentItem" [arrowhead=empty, style=dashed];
+  "ParcelBundle" -> "ShipmentItem" [arrowhead=empty, style=dashed];
+  "ParcelBundle" -> "ShipmentItem" [arrowtail=odiamond, dir=both, arrowhead=vee, style=solid, label="children 0..*", fontsize=9, fontcolor="#374151"];
+  "ShipmentTemplateRegistry" -> "Shipment" [arrowtail=odiamond, dir=both, arrowhead=vee, style=solid, label="prototypes", fontsize=9, fontcolor="#374151"];
+  "Shipment" -> "ShipmentItem" [arrowtail=diamond, dir=both, arrowhead=vee, style=solid, label="contents", fontsize=9, fontcolor="#374151"];
+  "ReturnService" -> "Shipment" [arrowhead=vee, style=dashed, color="#6B7280", label="copyAsReturn()", fontsize=9, fontcolor="#374151"];
+}

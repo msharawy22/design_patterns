@@ -1,0 +1,24 @@
+digraph G {
+  graph [rankdir=BT, fontname="Helvetica", fontsize=12, nodesep=0.35, ranksep=0.55, splines=true, bgcolor="white", pad=0.3, label=<<B>Observer</B> (Behavioral pattern) - concrete participants in ParcelHub>, labelloc=t];
+  node [shape=plain, fontname="Helvetica", fontsize=10];
+  edge [fontname="Helvetica"];
+  "Shipment" [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4"><TR><TD BGCOLOR="#DCFCE7"><B>Shipment</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">-state : ShipmentState<BR/>-contents : ShipmentItem<BR/>-quote : Quote<BR/>-observers : List&lt;ShipmentObserver&gt;<BR/>-events : List&lt;TrackingEvent&gt;</TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">~Shipment(ShipmentBuilder, ShipmentItem)<BR/>+copy() : Shipment<BR/>+copyAsReturn() : Shipment<BR/>+generateLabel()<BR/>+schedulePickup(id)<BR/>+applyTrackingEvent(e)<BR/>+transitionTo(state, reason, e)<BR/>+attach(ShipmentObserver)</TD></TR></TABLE>>];
+  "ShipmentObserver" [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4"><TR><TD BGCOLOR="#DCFCE7"><FONT POINT-SIZE="9">&laquo;interface&raquo;</FONT><BR/><I><B>ShipmentObserver</B></I></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT"> </TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">+update(ShipmentUpdate)</TD></TR></TABLE>>];
+  "CustomerNotifier" [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4"><TR><TD BGCOLOR="#FFFFFF"><B>CustomerNotifier</B></TD></TR></TABLE>>];
+  "MerchantNotifier" [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4"><TR><TD BGCOLOR="#FFFFFF"><B>MerchantNotifier</B></TD></TR></TABLE>>];
+  "ExceptionMonitor" [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4"><TR><TD BGCOLOR="#FFFFFF"><B>ExceptionMonitor</B></TD></TR></TABLE>>];
+  "ReturnCompletionObserver" [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4"><TR><TD BGCOLOR="#FFFFFF"><B>ReturnCompletionObserver</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">-request : ReturnRequest</TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT"> </TD></TR></TABLE>>];
+  "User" [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4"><TR><TD BGCOLOR="#DCFCE7"><FONT POINT-SIZE="9">&laquo;abstract&raquo;</FONT><BR/><I><B>User</B></I></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">-username, password, email, phone</TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">#createNotificationChannel() : NotificationChannel &#123;abstract&#125;<BR/>+notify(subject, message)<BR/>+getRole() : Role<BR/>+can(Permission) : boolean</TD></TR></TABLE>>];
+  "DataStore" [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4"><TR><TD BGCOLOR="#FFFFFF"><FONT POINT-SIZE="9">&laquo;Singleton&raquo;</FONT><BR/><B>DataStore</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">-instance : DataStore &#123;static&#125;<BR/>-users, shipments, pickups, ...<BR/>-now : LocalDateTime</TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">+getInstance() : DataStore &#123;static&#125;<BR/>-DataStore()<BR/>+nextId(prefix) : String<BR/>+audit(actor, action, result)</TD></TR></TABLE>>];
+  "ReturnService" [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4"><TR><TD BGCOLOR="#FFFFFF"><B>ReturnService</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT"> </TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">+start(shipment, reason, condition, ...) : ReturnRequest</TD></TR></TABLE>>];
+  "Shipment" -> "ShipmentObserver" [arrowtail=odiamond, dir=both, arrowhead=vee, style=solid, label="observers 0..*", fontsize=9, fontcolor="#374151"];
+  "CustomerNotifier" -> "ShipmentObserver" [arrowhead=empty, style=dashed];
+  "MerchantNotifier" -> "ShipmentObserver" [arrowhead=empty, style=dashed];
+  "ExceptionMonitor" -> "ShipmentObserver" [arrowhead=empty, style=dashed];
+  "ReturnCompletionObserver" -> "ShipmentObserver" [arrowhead=empty, style=dashed];
+  "CustomerNotifier" -> "User" [arrowhead=vee, style=dashed, color="#6B7280", label="notify()", fontsize=9, fontcolor="#374151"];
+  "MerchantNotifier" -> "User" [arrowhead=vee, style=dashed, color="#6B7280", label="notify()", fontsize=9, fontcolor="#374151"];
+  "ExceptionMonitor" -> "DataStore" [arrowhead=vee, style=dashed, color="#6B7280", label="alerts", fontsize=9, fontcolor="#374151"];
+  "ReturnService" -> "Shipment" [arrowhead=vee, style=dashed, color="#6B7280", label="copyAsReturn()", fontsize=9, fontcolor="#374151"];
+  "ReturnService" -> "ReturnCompletionObserver" [arrowhead=vee, style=dashed, color="#6B7280", label="attaches", fontsize=9, fontcolor="#374151"];
+}

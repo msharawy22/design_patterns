@@ -1,0 +1,15 @@
+digraph G {
+  graph [rankdir=BT, fontname="Helvetica", fontsize=12, nodesep=0.35, ranksep=0.55, splines=true, bgcolor="white", pad=0.3, label=<<B>Proxy</B> (Structural pattern) - concrete participants in ParcelHub>, labelloc=t];
+  node [shape=plain, fontname="Helvetica", fontsize=10];
+  edge [fontname="Helvetica"];
+  "MainFrame" [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4"><TR><TD BGCOLOR="#DBEAFE"><FONT POINT-SIZE="9">&laquo;GUI client&raquo;</FONT><BR/><B>MainFrame</B></TD></TR></TABLE>>];
+  "ShippingPlatform" [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4"><TR><TD BGCOLOR="#DBEAFE"><FONT POINT-SIZE="9">&laquo;interface&raquo;</FONT><BR/><I><B>ShippingPlatform</B></I></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT"> </TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">+createShipment(ShipmentBuilder)<BR/>+compareRates(...)<BR/>+requestPickup(...)<BR/>+syncTracking(...)<BR/>+startReturn(...)<BR/>+fileClaim(...)<BR/>+generateReport(...)</TD></TR></TABLE>>];
+  "ShippingPlatformFacade" [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4"><TR><TD BGCOLOR="#FFFFFF"><FONT POINT-SIZE="9">&laquo;Facade / RealSubject&raquo;</FONT><BR/><B>ShippingPlatformFacade</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">-pickupService, trackingService,<BR/> returnService, claimService</TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">+createShipment(...)<BR/>+startReturn(...)  // ...</TD></TR></TABLE>>];
+  "SecuredShippingPlatformProxy" [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4"><TR><TD BGCOLOR="#FFFFFF"><FONT POINT-SIZE="9">&laquo;Protection Proxy&raquo;</FONT><BR/><B>SecuredShippingPlatformProxy</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">-real : ShippingPlatform<BR/>-user : User</TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">-require(Permission, action)<BR/>+canSee(Shipment) : boolean<BR/>+createShipment(...)  // check, then delegate</TD></TR></TABLE>>];
+  "User" [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4"><TR><TD BGCOLOR="#DBEAFE"><FONT POINT-SIZE="9">&laquo;abstract&raquo;</FONT><BR/><I><B>User</B></I></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">-username, password, email, phone</TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">#createNotificationChannel() : NotificationChannel &#123;abstract&#125;<BR/>+notify(subject, message)<BR/>+getRole() : Role<BR/>+can(Permission) : boolean</TD></TR></TABLE>>];
+  "ShippingPlatformFacade" -> "ShippingPlatform" [arrowhead=empty, style=dashed];
+  "SecuredShippingPlatformProxy" -> "ShippingPlatform" [arrowhead=empty, style=dashed];
+  "SecuredShippingPlatformProxy" -> "ShippingPlatformFacade" [arrowhead=vee, style=solid, label="real subject", fontsize=9, fontcolor="#374151"];
+  "SecuredShippingPlatformProxy" -> "User" [arrowhead=vee, style=solid, label="current user", fontsize=9, fontcolor="#374151"];
+  "MainFrame" -> "ShippingPlatform" [arrowhead=vee, style=solid, label="api", fontsize=9, fontcolor="#374151"];
+}

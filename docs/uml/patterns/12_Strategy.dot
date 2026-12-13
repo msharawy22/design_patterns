@@ -1,0 +1,15 @@
+digraph G {
+  graph [rankdir=BT, fontname="Helvetica", fontsize=12, nodesep=0.35, ranksep=0.55, splines=true, bgcolor="white", pad=0.3, label=<<B>Strategy</B> (Behavioral pattern) - concrete participants in ParcelHub>, labelloc=t];
+  node [shape=plain, fontname="Helvetica", fontsize=10];
+  edge [fontname="Helvetica"];
+  "QuoteSelectionStrategy" [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4"><TR><TD BGCOLOR="#DCFCE7"><FONT POINT-SIZE="9">&laquo;interface&raquo;</FONT><BR/><I><B>QuoteSelectionStrategy</B></I></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT"> </TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">+rank(List&lt;Quote&gt;) : List&lt;Quote&gt;</TD></TR></TABLE>>];
+  "CheapestFirstStrategy" [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4"><TR><TD BGCOLOR="#FFFFFF"><B>CheapestFirstStrategy</B></TD></TR></TABLE>>];
+  "FastestFirstStrategy" [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4"><TR><TD BGCOLOR="#FFFFFF"><B>FastestFirstStrategy</B></TD></TR></TABLE>>];
+  "BestValueStrategy" [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4"><TR><TD BGCOLOR="#FFFFFF"><B>BestValueStrategy</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT"> </TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">+score(q, minCost, minDays)</TD></TR></TABLE>>];
+  "RateComparisonService" [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4"><TR><TD BGCOLOR="#FFFFFF"><B>RateComparisonService</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">-carriers : List&lt;Carrier&gt;</TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">+compare(ShippingRequest, QuoteSelectionStrategy) : List&lt;Quote&gt;<BR/>+quoteFor(carrier, service, request) : Quote</TD></TR></TABLE>>];
+  "Quote" [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4"><TR><TD BGCOLOR="#DCFCE7"><FONT POINT-SIZE="9">&laquo;interface&raquo;</FONT><BR/><I><B>Quote</B></I></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT"> </TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">+getCost() : double<BR/>+getBaseCost() : double<BR/>+getEstimatedDays() : int<BR/>+getBreakdown() : List</TD></TR></TABLE>>];
+  "CheapestFirstStrategy" -> "QuoteSelectionStrategy" [arrowhead=empty, style=dashed];
+  "FastestFirstStrategy" -> "QuoteSelectionStrategy" [arrowhead=empty, style=dashed];
+  "BestValueStrategy" -> "QuoteSelectionStrategy" [arrowhead=empty, style=dashed];
+  "RateComparisonService" -> "QuoteSelectionStrategy" [arrowhead=vee, style=dashed, color="#6B7280", label="ranks with", fontsize=9, fontcolor="#374151"];
+}

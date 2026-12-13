@@ -1,0 +1,26 @@
+digraph G {
+  graph [rankdir=BT, fontname="Helvetica", fontsize=12, nodesep=0.35, ranksep=0.55, splines=true, bgcolor="white", pad=0.3, label=<<B>State</B> (Behavioral pattern) - concrete participants in ParcelHub>, labelloc=t];
+  node [shape=plain, fontname="Helvetica", fontsize=10];
+  edge [fontname="Helvetica"];
+  "Shipment" [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4"><TR><TD BGCOLOR="#DCFCE7"><B>Shipment</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">-state : ShipmentState<BR/>-contents : ShipmentItem<BR/>-quote : Quote<BR/>-observers : List&lt;ShipmentObserver&gt;<BR/>-events : List&lt;TrackingEvent&gt;</TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">~Shipment(ShipmentBuilder, ShipmentItem)<BR/>+copy() : Shipment<BR/>+copyAsReturn() : Shipment<BR/>+generateLabel()<BR/>+schedulePickup(id)<BR/>+applyTrackingEvent(e)<BR/>+transitionTo(state, reason, e)<BR/>+attach(ShipmentObserver)</TD></TR></TABLE>>];
+  "ShipmentState" [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4"><TR><TD BGCOLOR="#DCFCE7"><FONT POINT-SIZE="9">&laquo;abstract&raquo;</FONT><BR/><I><B>ShipmentState</B></I></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT"> </TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">+generateLabel(Shipment)<BR/>+schedulePickup(Shipment, id)<BR/>+unschedulePickup(Shipment)<BR/>+cancel(Shipment, reason)<BR/>+onTrackingEvent(Shipment, e)<BR/>+markReturned(Shipment)<BR/>+canStartReturn()</TD></TR></TABLE>>];
+  "CreatedState" [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4"><TR><TD BGCOLOR="#FFFFFF"><B>CreatedState</B></TD></TR></TABLE>>];
+  "LabelCreatedState" [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4"><TR><TD BGCOLOR="#FFFFFF"><B>LabelCreatedState</B></TD></TR></TABLE>>];
+  "PickupScheduledState" [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4"><TR><TD BGCOLOR="#FFFFFF"><B>PickupScheduledState</B></TD></TR></TABLE>>];
+  "InTransitState" [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4"><TR><TD BGCOLOR="#FFFFFF"><B>InTransitState</B></TD></TR></TABLE>>];
+  "OutForDeliveryState" [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4"><TR><TD BGCOLOR="#FFFFFF"><B>OutForDeliveryState</B></TD></TR></TABLE>>];
+  "DeliveryExceptionState" [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4"><TR><TD BGCOLOR="#FFFFFF"><B>DeliveryExceptionState</B></TD></TR></TABLE>>];
+  "DeliveredState" [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4"><TR><TD BGCOLOR="#FFFFFF"><B>DeliveredState</B></TD></TR></TABLE>>];
+  "CancelledState" [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4"><TR><TD BGCOLOR="#FFFFFF"><B>CancelledState</B></TD></TR></TABLE>>];
+  "ReturnedState" [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4"><TR><TD BGCOLOR="#FFFFFF"><B>ReturnedState</B></TD></TR></TABLE>>];
+  "Shipment" -> "ShipmentState" [arrowhead=vee, style=solid, label="state", fontsize=9, fontcolor="#374151"];
+  "CreatedState" -> "ShipmentState" [arrowhead=empty, style=solid];
+  "LabelCreatedState" -> "ShipmentState" [arrowhead=empty, style=solid];
+  "PickupScheduledState" -> "ShipmentState" [arrowhead=empty, style=solid];
+  "InTransitState" -> "ShipmentState" [arrowhead=empty, style=solid];
+  "OutForDeliveryState" -> "ShipmentState" [arrowhead=empty, style=solid];
+  "DeliveryExceptionState" -> "ShipmentState" [arrowhead=empty, style=solid];
+  "DeliveredState" -> "ShipmentState" [arrowhead=empty, style=solid];
+  "CancelledState" -> "ShipmentState" [arrowhead=empty, style=solid];
+  "ReturnedState" -> "ShipmentState" [arrowhead=empty, style=solid];
+}

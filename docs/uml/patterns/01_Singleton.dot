@@ -1,0 +1,10 @@
+digraph G {
+  graph [rankdir=BT, fontname="Helvetica", fontsize=12, nodesep=0.35, ranksep=0.55, splines=true, bgcolor="white", pad=0.3, label=<<B>Singleton</B> (Creational pattern) - concrete participants in ParcelHub>, labelloc=t];
+  node [shape=plain, fontname="Helvetica", fontsize=10];
+  edge [fontname="Helvetica"];
+  "DataStore" [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4"><TR><TD BGCOLOR="#FEF3C7"><FONT POINT-SIZE="9">&laquo;Singleton&raquo;</FONT><BR/><B>DataStore</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">-instance : DataStore &#123;static&#125;<BR/>-users, shipments, pickups, ...<BR/>-now : LocalDateTime</TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">+getInstance() : DataStore &#123;static&#125;<BR/>-DataStore()<BR/>+nextId(prefix) : String<BR/>+audit(actor, action, result)</TD></TR></TABLE>>];
+  "ShippingPlatformFacade" [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4"><TR><TD BGCOLOR="#FFFFFF"><FONT POINT-SIZE="9">&laquo;Facade / RealSubject&raquo;</FONT><BR/><B>ShippingPlatformFacade</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">-pickupService, trackingService,<BR/> returnService, claimService</TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">+createShipment(...)<BR/>+startReturn(...)  // ...</TD></TR></TABLE>>];
+  "ExceptionMonitor" [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4"><TR><TD BGCOLOR="#FFFFFF"><B>ExceptionMonitor</B></TD></TR></TABLE>>];
+  "ExceptionMonitor" -> "DataStore" [arrowhead=vee, style=dashed, color="#6B7280", label="alerts", fontsize=9, fontcolor="#374151"];
+  "ShippingPlatformFacade" -> "DataStore" [arrowhead=vee, style=dashed, color="#6B7280", label="getInstance()", fontsize=9, fontcolor="#374151"];
+}

@@ -1,0 +1,14 @@
+digraph G {
+  graph [rankdir=BT, fontname="Helvetica", fontsize=12, nodesep=0.35, ranksep=0.55, splines=true, bgcolor="white", pad=0.3, label=<<B>Template Method</B> (Behavioral pattern) - concrete participants in ParcelHub>, labelloc=t];
+  node [shape=plain, fontname="Helvetica", fontsize=10];
+  edge [fontname="Helvetica"];
+  "ShipmentReport" [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4"><TR><TD BGCOLOR="#DCFCE7"><FONT POINT-SIZE="9">&laquo;abstract&raquo;</FONT><BR/><I><B>ShipmentReport</B></I></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT"> </TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">+generate(List&lt;Shipment&gt;) : ReportResult &#123;final&#125;<BR/>#include(Shipment) : boolean<BR/>#group(...)<BR/>#getColumns() &#123;abstract&#125;<BR/>#buildRow(...) &#123;abstract&#125;<BR/>#summarize(...) &#123;abstract&#125;</TD></TR></TABLE>>];
+  "CostReport" [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4"><TR><TD BGCOLOR="#FFFFFF"><B>CostReport</B></TD></TR></TABLE>>];
+  "DeliveryPerformanceReport" [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4"><TR><TD BGCOLOR="#FFFFFF"><B>DeliveryPerformanceReport</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT"> </TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">#include(Shipment)</TD></TR></TABLE>>];
+  "ReturnsClaimsReport" [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4"><TR><TD BGCOLOR="#FFFFFF"><B>ReturnsClaimsReport</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT"> </TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">#include(Shipment)</TD></TR></TABLE>>];
+  "ShippingPlatformFacade" [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4"><TR><TD BGCOLOR="#FFFFFF"><FONT POINT-SIZE="9">&laquo;Facade / RealSubject&raquo;</FONT><BR/><B>ShippingPlatformFacade</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">-pickupService, trackingService,<BR/> returnService, claimService</TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">+createShipment(...)<BR/>+startReturn(...)  // ...</TD></TR></TABLE>>];
+  "CostReport" -> "ShipmentReport" [arrowhead=empty, style=solid];
+  "DeliveryPerformanceReport" -> "ShipmentReport" [arrowhead=empty, style=solid];
+  "ReturnsClaimsReport" -> "ShipmentReport" [arrowhead=empty, style=solid];
+  "ShippingPlatformFacade" -> "ShipmentReport" [arrowhead=vee, style=dashed, color="#6B7280"];
+}

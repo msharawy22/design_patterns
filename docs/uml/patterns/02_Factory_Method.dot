@@ -1,0 +1,26 @@
+digraph G {
+  graph [rankdir=BT, fontname="Helvetica", fontsize=12, nodesep=0.35, ranksep=0.55, splines=true, bgcolor="white", pad=0.3, label=<<B>Factory Method</B> (Creational pattern) - concrete participants in ParcelHub>, labelloc=t];
+  node [shape=plain, fontname="Helvetica", fontsize=10];
+  edge [fontname="Helvetica"];
+  "User" [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4"><TR><TD BGCOLOR="#FEF3C7"><FONT POINT-SIZE="9">&laquo;abstract&raquo;</FONT><BR/><I><B>User</B></I></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">-username, password, email, phone</TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">#createNotificationChannel() : NotificationChannel &#123;abstract&#125;<BR/>+notify(subject, message)<BR/>+getRole() : Role<BR/>+can(Permission) : boolean</TD></TR></TABLE>>];
+  "Merchant" [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4"><TR><TD BGCOLOR="#FFFFFF"><B>Merchant</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT"> </TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">#createNotificationChannel()</TD></TR></TABLE>>];
+  "Customer" [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4"><TR><TD BGCOLOR="#FFFFFF"><B>Customer</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT"> </TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">#createNotificationChannel()</TD></TR></TABLE>>];
+  "DispatchStaff" [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4"><TR><TD BGCOLOR="#FFFFFF"><B>DispatchStaff</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT"> </TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">#createNotificationChannel()</TD></TR></TABLE>>];
+  "Administrator" [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4"><TR><TD BGCOLOR="#FFFFFF"><B>Administrator</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT"> </TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">#createNotificationChannel()</TD></TR></TABLE>>];
+  "NotificationChannel" [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4"><TR><TD BGCOLOR="#FEF3C7"><FONT POINT-SIZE="9">&laquo;interface&raquo;</FONT><BR/><I><B>NotificationChannel</B></I></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT"> </TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">+getName() : String<BR/>+send(...)</TD></TR></TABLE>>];
+  "EmailChannel" [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4"><TR><TD BGCOLOR="#FFFFFF"><B>EmailChannel</B></TD></TR></TABLE>>];
+  "SmsChannel" [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4"><TR><TD BGCOLOR="#FFFFFF"><B>SmsChannel</B></TD></TR></TABLE>>];
+  "DashboardChannel" [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4"><TR><TD BGCOLOR="#FFFFFF"><B>DashboardChannel</B></TD></TR></TABLE>>];
+  "CustomerNotifier" [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4"><TR><TD BGCOLOR="#FFFFFF"><B>CustomerNotifier</B></TD></TR></TABLE>>];
+  "MerchantNotifier" [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4"><TR><TD BGCOLOR="#FFFFFF"><B>MerchantNotifier</B></TD></TR></TABLE>>];
+  "Merchant" -> "User" [arrowhead=empty, style=solid];
+  "Customer" -> "User" [arrowhead=empty, style=solid];
+  "DispatchStaff" -> "User" [arrowhead=empty, style=solid];
+  "Administrator" -> "User" [arrowhead=empty, style=solid];
+  "EmailChannel" -> "NotificationChannel" [arrowhead=empty, style=dashed];
+  "SmsChannel" -> "NotificationChannel" [arrowhead=empty, style=dashed];
+  "DashboardChannel" -> "NotificationChannel" [arrowhead=empty, style=dashed];
+  "User" -> "NotificationChannel" [arrowhead=vee, style=dashed, color="#6B7280", label="creates", fontsize=9, fontcolor="#374151"];
+  "CustomerNotifier" -> "User" [arrowhead=vee, style=dashed, color="#6B7280", label="notify()", fontsize=9, fontcolor="#374151"];
+  "MerchantNotifier" -> "User" [arrowhead=vee, style=dashed, color="#6B7280", label="notify()", fontsize=9, fontcolor="#374151"];
+}

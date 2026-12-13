@@ -1,0 +1,22 @@
+digraph G {
+  graph [rankdir=BT, fontname="Helvetica", fontsize=12, nodesep=0.35, ranksep=0.55, splines=true, bgcolor="white", pad=0.3, label=<<B>Bridge</B> (Structural pattern) - concrete participants in ParcelHub>, labelloc=t];
+  node [shape=plain, fontname="Helvetica", fontsize=10];
+  edge [fontname="Helvetica"];
+  "Label" [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4"><TR><TD BGCOLOR="#DBEAFE"><FONT POINT-SIZE="9">&laquo;abstract&raquo;</FONT><BR/><I><B>Label</B></I></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">#renderer : LabelRenderer</TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">+render() : String &#123;abstract&#125;<BR/>+setRenderer(LabelRenderer)</TD></TR></TABLE>>];
+  "ShippingLabel" [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4"><TR><TD BGCOLOR="#FFFFFF"><B>ShippingLabel</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">-shipment : Shipment</TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">+render()</TD></TR></TABLE>>];
+  "ReturnLabel" [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4"><TR><TD BGCOLOR="#FFFFFF"><B>ReturnLabel</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">-request : ReturnRequest</TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">+render()</TD></TR></TABLE>>];
+  "LabelRenderer" [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4"><TR><TD BGCOLOR="#DBEAFE"><FONT POINT-SIZE="9">&laquo;interface&raquo;</FONT><BR/><I><B>LabelRenderer</B></I></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT"> </TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">+begin(title, color)<BR/>+section(heading)<BR/>+field(name, value)<BR/>+barcode(code)<BR/>+end() : String</TD></TR></TABLE>>];
+  "PlainTextLabelRenderer" [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4"><TR><TD BGCOLOR="#FFFFFF"><B>PlainTextLabelRenderer</B></TD></TR></TABLE>>];
+  "HtmlLabelRenderer" [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4"><TR><TD BGCOLOR="#FFFFFF"><B>HtmlLabelRenderer</B></TD></TR></TABLE>>];
+  "ZplLabelRenderer" [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4"><TR><TD BGCOLOR="#FFFFFF"><B>ZplLabelRenderer</B></TD></TR></TABLE>>];
+  "Shipment" [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4"><TR><TD BGCOLOR="#FFFFFF"><B>Shipment</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">-state : ShipmentState<BR/>-contents : ShipmentItem<BR/>-quote : Quote<BR/>-observers : List&lt;ShipmentObserver&gt;<BR/>-events : List&lt;TrackingEvent&gt;</TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">~Shipment(ShipmentBuilder, ShipmentItem)<BR/>+copy() : Shipment<BR/>+copyAsReturn() : Shipment<BR/>+generateLabel()<BR/>+schedulePickup(id)<BR/>+applyTrackingEvent(e)<BR/>+transitionTo(state, reason, e)<BR/>+attach(ShipmentObserver)</TD></TR></TABLE>>];
+  "ShippingPlatformFacade" [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4"><TR><TD BGCOLOR="#FFFFFF"><FONT POINT-SIZE="9">&laquo;Facade / RealSubject&raquo;</FONT><BR/><B>ShippingPlatformFacade</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">-pickupService, trackingService,<BR/> returnService, claimService</TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">+createShipment(...)<BR/>+startReturn(...)  // ...</TD></TR></TABLE>>];
+  "ShippingLabel" -> "Label" [arrowhead=empty, style=solid];
+  "ReturnLabel" -> "Label" [arrowhead=empty, style=solid];
+  "Label" -> "LabelRenderer" [arrowtail=odiamond, dir=both, arrowhead=vee, style=solid, label="bridge", fontsize=9, fontcolor="#374151"];
+  "PlainTextLabelRenderer" -> "LabelRenderer" [arrowhead=empty, style=dashed];
+  "HtmlLabelRenderer" -> "LabelRenderer" [arrowhead=empty, style=dashed];
+  "ZplLabelRenderer" -> "LabelRenderer" [arrowhead=empty, style=dashed];
+  "ShippingLabel" -> "Shipment" [arrowhead=vee, style=solid];
+  "ShippingPlatformFacade" -> "Label" [arrowhead=vee, style=dashed, color="#6B7280"];
+}

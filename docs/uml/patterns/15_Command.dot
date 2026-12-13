@@ -1,0 +1,25 @@
+digraph G {
+  graph [rankdir=BT, fontname="Helvetica", fontsize=12, nodesep=0.35, ranksep=0.55, splines=true, bgcolor="white", pad=0.3, label=<<B>Command</B> (Behavioral pattern) - concrete participants in ParcelHub>, labelloc=t];
+  node [shape=plain, fontname="Helvetica", fontsize=10];
+  edge [fontname="Helvetica"];
+  "PickupCommand" [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4"><TR><TD BGCOLOR="#DCFCE7"><FONT POINT-SIZE="9">&laquo;interface&raquo;</FONT><BR/><I><B>PickupCommand</B></I></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT"> </TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">+execute()<BR/>+undo()<BR/>+describe() : String</TD></TR></TABLE>>];
+  "RequestPickupCommand" [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4"><TR><TD BGCOLOR="#FFFFFF"><B>RequestPickupCommand</B></TD></TR></TABLE>>];
+  "ConfirmPickupCommand" [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4"><TR><TD BGCOLOR="#FFFFFF"><B>ConfirmPickupCommand</B></TD></TR></TABLE>>];
+  "ReschedulePickupCommand" [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4"><TR><TD BGCOLOR="#FFFFFF"><B>ReschedulePickupCommand</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">-oldDate, oldSlot</TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT"> </TD></TR></TABLE>>];
+  "CancelPickupCommand" [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4"><TR><TD BGCOLOR="#FFFFFF"><B>CancelPickupCommand</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">-previousStatus</TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT"> </TD></TR></TABLE>>];
+  "DispatchCommandManager" [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4"><TR><TD BGCOLOR="#FFFFFF"><FONT POINT-SIZE="9">&laquo;Invoker&raquo;</FONT><BR/><B>DispatchCommandManager</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">-history : Deque&lt;PickupCommand&gt;</TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">+execute(PickupCommand, actor)<BR/>+undoLast(actor)</TD></TR></TABLE>>];
+  "PickupService" [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4"><TR><TD BGCOLOR="#FFFFFF"><FONT POINT-SIZE="9">&laquo;Receiver&raquo;</FONT><BR/><B>PickupService</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT"> </TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">+create(...)<BR/>+confirm(p)<BR/>+reschedule(p, date, slot)<BR/>+cancel(p)<BR/>+validate(...)</TD></TR></TABLE>>];
+  "Shipment" [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4"><TR><TD BGCOLOR="#FFFFFF"><B>Shipment</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">-state : ShipmentState<BR/>-contents : ShipmentItem<BR/>-quote : Quote<BR/>-observers : List&lt;ShipmentObserver&gt;<BR/>-events : List&lt;TrackingEvent&gt;</TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">~Shipment(ShipmentBuilder, ShipmentItem)<BR/>+copy() : Shipment<BR/>+copyAsReturn() : Shipment<BR/>+generateLabel()<BR/>+schedulePickup(id)<BR/>+applyTrackingEvent(e)<BR/>+transitionTo(state, reason, e)<BR/>+attach(ShipmentObserver)</TD></TR></TABLE>>];
+  "ShippingPlatformFacade" [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4"><TR><TD BGCOLOR="#FFFFFF"><FONT POINT-SIZE="9">&laquo;Facade / RealSubject&raquo;</FONT><BR/><B>ShippingPlatformFacade</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">-pickupService, trackingService,<BR/> returnService, claimService</TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">+createShipment(...)<BR/>+startReturn(...)  // ...</TD></TR></TABLE>>];
+  "RequestPickupCommand" -> "PickupCommand" [arrowhead=empty, style=dashed];
+  "RequestPickupCommand" -> "PickupService" [arrowhead=vee, style=solid, label="receiver", fontsize=9, fontcolor="#374151"];
+  "ConfirmPickupCommand" -> "PickupCommand" [arrowhead=empty, style=dashed];
+  "ConfirmPickupCommand" -> "PickupService" [arrowhead=vee, style=solid, label="receiver", fontsize=9, fontcolor="#374151"];
+  "ReschedulePickupCommand" -> "PickupCommand" [arrowhead=empty, style=dashed];
+  "ReschedulePickupCommand" -> "PickupService" [arrowhead=vee, style=solid, label="receiver", fontsize=9, fontcolor="#374151"];
+  "CancelPickupCommand" -> "PickupCommand" [arrowhead=empty, style=dashed];
+  "CancelPickupCommand" -> "PickupService" [arrowhead=vee, style=solid, label="receiver", fontsize=9, fontcolor="#374151"];
+  "DispatchCommandManager" -> "PickupCommand" [arrowtail=odiamond, dir=both, arrowhead=vee, style=solid, label="history", fontsize=9, fontcolor="#374151"];
+  "PickupService" -> "Shipment" [arrowhead=vee, style=dashed, color="#6B7280", label="schedulePickup()", fontsize=9, fontcolor="#374151"];
+  "ShippingPlatformFacade" -> "DispatchCommandManager" [arrowhead=vee, style=dashed, color="#6B7280"];
+}

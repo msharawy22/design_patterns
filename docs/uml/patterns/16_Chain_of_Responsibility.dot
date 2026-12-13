@@ -1,0 +1,35 @@
+digraph G {
+  graph [rankdir=BT, fontname="Helvetica", fontsize=12, nodesep=0.35, ranksep=0.55, splines=true, bgcolor="white", pad=0.3, label=<<B>Chain of Responsibility</B> (Behavioral pattern) - concrete participants in ParcelHub>, labelloc=t];
+  node [shape=plain, fontname="Helvetica", fontsize=10];
+  edge [fontname="Helvetica"];
+  "ReturnEligibilityHandler" [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4"><TR><TD BGCOLOR="#DCFCE7"><FONT POINT-SIZE="9">&laquo;abstract&raquo;</FONT><BR/><I><B>ReturnEligibilityHandler</B></I></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">-next : ReturnEligibilityHandler</TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">+linkWith(next)<BR/>+handle(ReturnRequest) &#123;final&#125;<BR/>#check(ReturnRequest) : String</TD></TR></TABLE>>];
+  "DeliveredStatusHandler" [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4"><TR><TD BGCOLOR="#FFFFFF"><B>DeliveredStatusHandler</B></TD></TR></TABLE>>];
+  "DuplicateReturnHandler" [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4"><TR><TD BGCOLOR="#FFFFFF"><B>DuplicateReturnHandler</B></TD></TR></TABLE>>];
+  "ReturnWindowHandler" [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4"><TR><TD BGCOLOR="#FFFFFF"><B>ReturnWindowHandler</B></TD></TR></TABLE>>];
+  "ReturnableCategoryHandler" [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4"><TR><TD BGCOLOR="#FFFFFF"><B>ReturnableCategoryHandler</B></TD></TR></TABLE>>];
+  "ItemConditionHandler" [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4"><TR><TD BGCOLOR="#FFFFFF"><B>ItemConditionHandler</B></TD></TR></TABLE>>];
+  "ReturnAuthorizationHandler" [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4"><TR><TD BGCOLOR="#FFFFFF"><B>ReturnAuthorizationHandler</B></TD></TR></TABLE>>];
+  "ReturnService" [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4"><TR><TD BGCOLOR="#FFFFFF"><B>ReturnService</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT"> </TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">+start(shipment, reason, condition, ...) : ReturnRequest</TD></TR></TABLE>>];
+  "ClaimHandler" [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4"><TR><TD BGCOLOR="#DCFCE7"><FONT POINT-SIZE="9">&laquo;abstract&raquo;</FONT><BR/><I><B>ClaimHandler</B></I></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">-next : ClaimHandler</TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">+setNext(next)<BR/>+handle(Claim) &#123;final&#125;<BR/>#process(Claim) : boolean</TD></TR></TABLE>>];
+  "ClaimEligibilityHandler" [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4"><TR><TD BGCOLOR="#FFFFFF"><B>ClaimEligibilityHandler</B></TD></TR></TABLE>>];
+  "LiabilityCapHandler" [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4"><TR><TD BGCOLOR="#FFFFFF"><B>LiabilityCapHandler</B></TD></TR></TABLE>>];
+  "AutoApprovalHandler" [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4"><TR><TD BGCOLOR="#FFFFFF"><B>AutoApprovalHandler</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT"> </TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">&lt;= 500 EGP</TD></TR></TABLE>>];
+  "SupervisorApprovalHandler" [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4"><TR><TD BGCOLOR="#FFFFFF"><B>SupervisorApprovalHandler</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT"> </TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">&lt;= 3000 EGP</TD></TR></TABLE>>];
+  "AdminApprovalHandler" [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4"><TR><TD BGCOLOR="#FFFFFF"><B>AdminApprovalHandler</B></TD></TR></TABLE>>];
+  "ClaimService" [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4"><TR><TD BGCOLOR="#FFFFFF"><B>ClaimService</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT"> </TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">+file(...) : Claim<BR/>+decide(claim, reviewer, approve, note)</TD></TR></TABLE>>];
+  "DeliveredStatusHandler" -> "ReturnEligibilityHandler" [arrowhead=empty, style=solid];
+  "DuplicateReturnHandler" -> "ReturnEligibilityHandler" [arrowhead=empty, style=solid];
+  "ReturnWindowHandler" -> "ReturnEligibilityHandler" [arrowhead=empty, style=solid];
+  "ReturnableCategoryHandler" -> "ReturnEligibilityHandler" [arrowhead=empty, style=solid];
+  "ItemConditionHandler" -> "ReturnEligibilityHandler" [arrowhead=empty, style=solid];
+  "ReturnAuthorizationHandler" -> "ReturnEligibilityHandler" [arrowhead=empty, style=solid];
+  "ReturnEligibilityHandler" -> "ReturnEligibilityHandler" [arrowhead=vee, style=solid, label="next", fontsize=9, fontcolor="#374151"];
+  "ReturnService" -> "ReturnEligibilityHandler" [arrowhead=vee, style=solid, label="chain", fontsize=9, fontcolor="#374151"];
+  "ClaimEligibilityHandler" -> "ClaimHandler" [arrowhead=empty, style=solid];
+  "LiabilityCapHandler" -> "ClaimHandler" [arrowhead=empty, style=solid];
+  "AutoApprovalHandler" -> "ClaimHandler" [arrowhead=empty, style=solid];
+  "SupervisorApprovalHandler" -> "ClaimHandler" [arrowhead=empty, style=solid];
+  "AdminApprovalHandler" -> "ClaimHandler" [arrowhead=empty, style=solid];
+  "ClaimHandler" -> "ClaimHandler" [arrowhead=vee, style=solid, label="next", fontsize=9, fontcolor="#374151"];
+  "ClaimService" -> "ClaimHandler" [arrowhead=vee, style=solid, label="chain", fontsize=9, fontcolor="#374151"];
+}

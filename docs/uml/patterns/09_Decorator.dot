@@ -1,0 +1,22 @@
+digraph G {
+  graph [rankdir=BT, fontname="Helvetica", fontsize=12, nodesep=0.35, ranksep=0.55, splines=true, bgcolor="white", pad=0.3, label=<<B>Decorator</B> (Structural pattern) - concrete participants in ParcelHub>, labelloc=t];
+  node [shape=plain, fontname="Helvetica", fontsize=10];
+  edge [fontname="Helvetica"];
+  "Quote" [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4"><TR><TD BGCOLOR="#DBEAFE"><FONT POINT-SIZE="9">&laquo;interface&raquo;</FONT><BR/><I><B>Quote</B></I></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT"> </TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">+getCost() : double<BR/>+getBaseCost() : double<BR/>+getEstimatedDays() : int<BR/>+getBreakdown() : List</TD></TR></TABLE>>];
+  "BaseQuote" [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4"><TR><TD BGCOLOR="#FFFFFF"><B>BaseQuote</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">-carrier, service, cost, days</TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT"> </TD></TR></TABLE>>];
+  "QuoteDecorator" [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4"><TR><TD BGCOLOR="#DBEAFE"><FONT POINT-SIZE="9">&laquo;abstract&raquo;</FONT><BR/><I><B>QuoteDecorator</B></I></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">#wrapped : Quote</TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">+getCost()  // delegates</TD></TR></TABLE>>];
+  "InsuranceDecorator" [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4"><TR><TD BGCOLOR="#FFFFFF"><B>InsuranceDecorator</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">-declaredValue</TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">+getCost()<BR/>+getInsuredValue()</TD></TR></TABLE>>];
+  "SignatureDecorator" [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4"><TR><TD BGCOLOR="#FFFFFF"><B>SignatureDecorator</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT"> </TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">+getCost()</TD></TR></TABLE>>];
+  "FragileHandlingDecorator" [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4"><TR><TD BGCOLOR="#FFFFFF"><B>FragileHandlingDecorator</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT"> </TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">+getCost()</TD></TR></TABLE>>];
+  "SaturdayDeliveryDecorator" [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4"><TR><TD BGCOLOR="#FFFFFF"><B>SaturdayDeliveryDecorator</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT"> </TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">+getCost()</TD></TR></TABLE>>];
+  "RateComparisonService" [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4"><TR><TD BGCOLOR="#FFFFFF"><B>RateComparisonService</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">-carriers : List&lt;Carrier&gt;</TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">+compare(ShippingRequest, QuoteSelectionStrategy) : List&lt;Quote&gt;<BR/>+quoteFor(carrier, service, request) : Quote</TD></TR></TABLE>>];
+  "BaseQuote" -> "Quote" [arrowhead=empty, style=dashed];
+  "QuoteDecorator" -> "Quote" [arrowhead=empty, style=dashed];
+  "QuoteDecorator" -> "Quote" [arrowtail=odiamond, dir=both, arrowhead=vee, style=solid, label="wrapped", fontsize=9, fontcolor="#374151"];
+  "InsuranceDecorator" -> "QuoteDecorator" [arrowhead=empty, style=solid];
+  "SignatureDecorator" -> "QuoteDecorator" [arrowhead=empty, style=solid];
+  "FragileHandlingDecorator" -> "QuoteDecorator" [arrowhead=empty, style=solid];
+  "SaturdayDeliveryDecorator" -> "QuoteDecorator" [arrowhead=empty, style=solid];
+  "RateComparisonService" -> "QuoteDecorator" [arrowhead=vee, style=dashed, color="#6B7280", label="wraps options", fontsize=9, fontcolor="#374151"];
+  "RateComparisonService" -> "BaseQuote" [arrowhead=vee, style=dashed, color="#6B7280", label="creates", fontsize=9, fontcolor="#374151"];
+}
