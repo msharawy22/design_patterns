@@ -62,11 +62,11 @@ public class AdminPanel extends JPanel implements Refreshable {
 
         JTable audit = Theme.table(auditModel);
         audit.getColumnModel().getColumn(2).setPreferredWidth(560);
-        JPanel body = new JPanel(new GridLayout(2, 1, 0, 14));
+        JPanel body = new JPanel(new BorderLayout(0, 14));
         body.setOpaque(false);
-        body.add(top);
-        body.add(Theme.card("Audit log", "Logins, shipments, dispatch commands and denied access attempts", Theme.scroll(audit)));
-        add(Ui.page("Users & audit", "Manage accounts and inspect every recorded action", body));
+        body.add(top, BorderLayout.NORTH);
+        body.add(Theme.card("Audit log", "Logins, shipments, dispatch commands and denied access attempts", Theme.scroll(audit)), BorderLayout.CENTER);
+        add(Ui.page("Users & audit", "Manage accounts and inspect every recorded action", Ui.fitOrScroll(body)));
     }
 
     private void create() {
